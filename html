@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>happy valentine's baby ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fbc2c2 0%, #f8afaf 40%, #ffd0d0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            margin: 0;
+            transition: background 0.5s ease;
+        }
+
+        /* main card container */
+        .valentine-card {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 250, 245, 0.95);
+            backdrop-filter: blur(4px);
+            border-radius: 48px 24px 48px 24px;
+            box-shadow: 0 30px 45px -20px rgba(180, 30, 30, 0.5), 0 8px 20px rgba(110, 20, 20, 0.3);
+            padding: 32px 24px;
+            text-align: center;
+            border: 2px solid #ffe2e2;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            color: #b13e3e;
+            text-shadow: 2px 2px 0 #ffe0e0;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .sub-message {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #c25757;
+            margin-bottom: 40px;
+            border-bottom: 3px dotted #ffb6b6;
+            padding-bottom: 20px;
+            display: inline-block;
+        }
+
+        /* heart decoration */
+        .heart-line {
+            font-size: 2rem;
+            letter-spacing: 8px;
+            color: #db5a5a;
+            margin: 10px 0 20px;
+        }
+
+        /* main yes/no section */
+        .button-panel {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0 20px;
+            position: relative;
+            min-height: 90px;
+        }
+
+        .yes-btn, .no-btn {
+            font-size: 2rem;
+            font-weight: bold;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 12px 0 #8b4b4b, 0 8px 20px rgba(0,0,0,0.2);
+            transition: all 0.12s ease;
+            letter-spacing: 1.5px;
+            min-width: 150px;
+        }
+
+        .yes-btn {
+            background: #ff6b6b;
+            color: white;
+            border: 2px solid #fff3f3;
+        }
+
+        .yes-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 6px 0 #6b3b3b, 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .no-btn {
+            background: #a7a7a7;
+            color: #2d2d2d;
+            border: 2px solid #6b6b6b;
+            box-shadow: 0 12px 0 #5c5c5c, 0 8px 20px rgba(0,0,0,0.2);
+            position: relative;
+            /* base position, will be overridden by inline style when moved */
+        }
+
+        /* when no button moves, this class makes transition smooth */
+        .moving-no {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.2s, top 0.2s;
+        }
+
+        /* thank you + hidden second message */
+        .thankyou-section {
+            margin: 30px 0 15px;
+            padding: 20px 15px;
+            background: #fff1f1;
+            border-radius: 60px 60px 30px 30px;
+            border: 2px solid #ffbebe;
+            display: none;
+        }
+
+        .thankyou-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #c52828;
+            margin-bottom: 10px;
+        }
+
+        .open-letter-btn {
+            background: #ffb347;
+            color: #3d1f1f;
+            font-size: 1.4rem;
+            font-weight: 600;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 6px 0 #b1721a;
+            cursor: pointer;
+            margin: 15px 0 5px;
+            transition: 0.1s ease;
+        }
+
+        .open-letter-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #b1721a;
+        }
+
+        /* second long touching message */
+        .apology-message {
+            background: #fff9f3;
+            border-radius: 50px 16px 50px 16px;
+            padding: 32px 25px;
+            margin-top: 25px;
+            border: 3px solid #fba0a0;
+            box-shadow: inset 0 0 0 4px white, 0 15px 20px rgba(160, 60, 60, 0.2);
+            text-align: left;
+            display: none;
+        }
+
+        .apology-message.show-message {
+            display: block;
+            animation: fadeSweet 0.8s;
+        }
+
+        @keyframes fadeSweet {
+            0% { opacity: 0; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .apology-message p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #4d2e2e;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .apology-message p:first-child {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #a13d3d;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .apology-message .signature {
+            font-size: 1.8rem;
+            text-align: right;
+            font-style: italic;
+            color: #b45c5c;
+            margin-top: 30px;
+            border-top: 2px dashed #dba0a0;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="valentine-card" id="mainCard">
+    <!-- main header -->
+    <h1>💝 HAPPY VALENTINE'S DAY BABYY 💝</h1>
+    <div class="heart-line">❤️ ❤️ ❤️</div>
+    <div class="sub-message">for my one and only girl</div>
+
+    <!-- yes & no area -->
+    <div class="button-panel" id="buttonPanel">
+        <button class="yes-btn" id="yesBtn">YES 💖</button>
+        <button class="no-btn" id="noBtn">NO 😤</button>
+    </div>
+
+    <!-- this hidden thank you + open letter trigger -->
+    <div id="thankyouBox" class="thankyou-section">
+        <div class="thankyou-text">thank you, baby! 💗</div>
+        <button class="open-letter-btn" id="openLetterBtn">➡️ open my heart ⬅️</button>
+    </div>
+
+    <!-- second message – long touching apology (hidden at first) -->
+    <div id="apologyMessage" class="apology-message">
+        <p>💌 to my dearest love,</p>
+        <p>i’m sorry for every time i made you wait, for every moment i wasn’t my best self, for all the wrongs i’ve done—whether big or small. you deserve the purest love, the warmest hugs, and someone who never lets you doubt how amazing you are. i know i’ve stumbled, and my heart aches for any tear or worry i’ve caused you. you are the softest part of my days, the reason i want to be better. please forgive my clumsy ways; i’m learning, growing, and i promise to spend every sunrise trying to be the man who’s worthy of your incredible heart. i love you more than all the stars, and i’ll spend forever making it right. you’re my everything. ❤️</p>
+        <p class="signature">yours always, <br> your baby ❤️</p>
+    </div>
+
+    <!-- the tiny footnote has been removed completely (as requested) -->
+</div>
+
+<script>
+    (function() {
+        // get elements
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const thankyouBox = document.getElementById('thankyouBox');
+        const openLetterBtn = document.getElementById('openLetterBtn');
+        const apologyMsg = document.getElementById('apologyMessage');
+        const buttonPanel = document.getElementById('buttonPanel');
+
+        // state to track if we have already thanked (to avoid stacking)
+        let thanked = false;
+
+        // ---- helper to move "NO" randomly inside button panel ----
+        function moveNoButton() {
+            // ensure button exists and thankyou not yet clicked (but we can move anyway, but after yes we hide panel, so fine)
+            if (!noBtn) return;
+
+            // get panel dimensions and button dimensions
+            const panelRect = buttonPanel.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // max positions so button stays inside panel (with small padding)
+            const maxLeft = panelRect.width - btnRect.width - 5;   // 5px safe margin
+            const maxTop = panelRect.height - btnRect.height - 5;
+
+            // only move if there's enough space (should always be)
+            if (maxLeft > 10 && maxTop > 10) {
+                // generate random offsets within panel
+                const randomLeft = Math.floor(Math.random() * maxLeft);
+                const randomTop = Math.floor(Math.random() * maxTop);
+
+                // apply transform (relative to its original position)
+                // we use transform: translate to keep it in flow but shifted
+                noBtn.style.transform = `translate(${randomLeft}px, ${randomTop}px)`;
+                // add a little class for smooth motion
+                noBtn.classList.add('moving-no');
+            } else {
+                // fallback: small shift
+                noBtn.style.transform = `translate(${Math.random()*40 - 20}px, ${Math.random()*30 - 15}px)`;
+                noBtn.classList.add('moving-no');
+            }
+        }
+
+        // ---- no button click: move away ----
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            moveNoButton();
+
+            // optional: tiny playful vibration effect (just for fun, doesn't affect)
+            noBtn.style.backgroundColor = '#c0a0a0';
+            setTimeout(() => {
+                noBtn.style.backgroundColor = ''; // revert
+            }, 150);
+        });
+
+        // also move on hover/touch for better experience (optional, but funny)
+        noBtn.addEventListener('mouseenter', function() {
+            // but only move if not yet thanked (so it's still playful)
+            if (!thanked) {
+                moveNoButton();
+            }
+        });
+
+        // ---- YES button click ----
+        yesBtn.addEventListener('click', function() {
+            if (thanked) return;  // already clicked
+
+            // hide the Yes/No buttons: make panel disappear smoothly (but keep panel for layout)
+            // we hide both buttons but keep container
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+
+            // show the thank you section with the button to open letter
+            thankyouBox.style.display = 'block';
+
+            // set thanked flag to stop no button moves etc
+            thanked = true;
+        });
+
+        // ---- open letter (second message) ----
+        openLetterBtn.addEventListener('click', function() {
+            // display the apology message if hidden
+            if (!apologyMsg.classList.contains('show-message')) {
+                apologyMsg.classList.add('show-message');
+                // scroll it gently into view
+                apologyMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            // optional: change background for softer feel
+            document.body.style.background = 'linear-gradient(145deg, #fad0d0, #ffc3c3, #ffd9d9)';
+        });
+
+        // ---- extra: handle touch on mobile ----
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            if (!thanked) {
+                moveNoButton();
+            }
+        });
+
+        // ---- tease a little after 1 second ----
+        setTimeout(() => {
+            if (!thanked && noBtn && noBtn.style.display !== 'none') {
+                moveNoButton();
+            }
+        }, 600);
+
+        // ---- reset position on resize to avoid overflow ----
+        window.addEventListener('resize', function() {
+            if (!thanked && noBtn.style.display !== 'none') {
+                // reset position to (0,0) so it doesn't get stuck outside
+                noBtn.style.transform = `translate(0, 0)`;
+                // and maybe move again after tiny delay?
+                setTimeout(() => {
+                    if (!thanked && noBtn.style.display !== 'none') {
+                        moveNoButton();
+                    }
+                }, 100);
+            }
+        });
+    })();
+</script>
+
+<!-- no hint at all – she’ll discover the moving No on her own 💘 -->
+</body>
+</html>
